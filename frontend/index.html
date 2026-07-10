@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A polished AI interview rehearsal experience with voice input, feedback, and a professional report." />
+  <title>MockRoom | AI Interview Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="background-orb orb-one" aria-hidden="true"></div>
+  <div class="background-orb orb-two" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="brand" aria-label="MockRoom home">
+      <span class="brand-mark" aria-hidden="true">◉</span>
+      <div class="brand-stack">
+        <span class="brand-name">MockRoom</span>
+        <span class="brand-tagline">Interview rehearsal studio</span>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch color theme" aria-pressed="false">
+        <span aria-hidden="true">☀</span>
+      </button>
+      <div class="session-status" id="sessionStatus">No session started</div>
+    </div>
+  </header>
+
+  <main>
+    <section class="screen active" id="screen-role" aria-labelledby="roleHeading">
+      <div class="hero-card">
+        <div class="hero-copy">
+          <p class="eyebrow">Step 01 — Choose a track</p>
+          <h1 id="roleHeading">Practice interviews that feel like the real thing.</h1>
+          <p class="lede">Select a role and move through a calm, guided rehearsal loop with voice input, instant coaching, and a polished final report.</p>
+          <div class="hero-highlights" aria-label="Product highlights">
+            <span class="highlight-pill">Voice-first practice</span>
+            <span class="highlight-pill">AI coaching</span>
+            <span class="highlight-pill">Accessible by design</span>
+          </div>
+        </div>
+        <div class="hero-panel">
+          <h2>How it works</h2>
+          <ul class="feature-list">
+            <li>Choose a focus track tailored to your goals.</li>
+            <li>Answer questions out loud or in typing.</li>
+            <li>Receive structured, thoughtful feedback.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="role-grid" id="roleGrid">
+        <button class="role-card" data-role="frontend" type="button">
+          <span class="role-glyph" aria-hidden="true">{ }</span>
+          <span class="role-title">Frontend</span>
+          <span class="role-sub">UI systems, JavaScript, performance, accessibility</span>
+        </button>
+        <button class="role-card" data-role="backend" type="button">
+          <span class="role-glyph" aria-hidden="true">⌁</span>
+          <span class="role-title">Backend</span>
+          <span class="role-sub">APIs, databases, reliability, system design</span>
+        </button>
+        <button class="role-card" data-role="data analyst" type="button">
+          <span class="role-glyph" aria-hidden="true">▤</span>
+          <span class="role-title">Data Analyst</span>
+          <span class="role-sub">SQL, statistics, data storytelling, decision support</span>
+        </button>
+      </div>
+
+      <p class="voice-note" id="voiceSupportNote" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="screen" id="screen-interview" aria-labelledby="interviewHeading">
+      <div class="room-header">
+        <p class="eyebrow" id="roomRole">Step 02 — Frontend track</p>
+        <div class="progress-card">
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+          <p class="progress-label" id="progressLabel">Question 1 of 10</p>
+        </div>
+      </div>
+
+      <div class="interview-card">
+        <div class="interviewer-row">
+          <div class="interviewer-avatar" id="interviewerAvatar" aria-hidden="true">AI</div>
+          <div class="question-block">
+            <span class="speaker-label">Interviewer</span>
+            <div class="question-panel" id="questionPanel">
+              <p class="question-text" id="questionText">Loading question…</p>
+            </div>
+            <button class="ghost-btn small" id="replayQuestionBtn" type="button">▶ Replay audio</button>
+          </div>
+        </div>
+
+        <div class="divider" aria-hidden="true"></div>
+
+        <div class="answer-row">
+          <div class="candidate-avatar" aria-hidden="true">You</div>
+          <div class="answer-block">
+            <span class="speaker-label">Your answer</span>
+            <label class="sr-only" for="answerText">Your answer</label>
+            <textarea id="answerText" placeholder="Click the mic to speak, or type your answer here…" rows="6"></textarea>
+            <div class="mic-row">
+              <button class="mic-btn" id="micBtn" type="button" aria-pressed="false">
+                <span class="mic-dot" aria-hidden="true"></span>
+                <span id="micBtnLabel">Start speaking</span>
+              </button>
+              <span class="mic-status" id="micStatus" role="status" aria-live="polite"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="action-row">
+          <button class="ghost-btn" id="skipBtn" type="button">Skip question</button>
+          <button class="primary-btn" id="submitAnswerBtn" type="button">Submit answer</button>
+        </div>
+      </div>
+
+      <div class="feedback-card hidden" id="feedbackCard" aria-live="polite">
+        <div class="feedback-head">
+          <span class="speaker-label">Feedback</span>
+          <div class="score-pill" id="scorePill">–/10</div>
+        </div>
+        <div class="feedback-grid">
+          <div class="feedback-block">
+            <h3>Technical accuracy</h3>
+            <p id="fbAccuracy">—</p>
+          </div>
+          <div class="feedback-block">
+            <h3>Clarity</h3>
+            <p id="fbClarity">—</p>
+          </div>
+          <div class="feedback-block">
+            <h3>Completeness</h3>
+            <p id="fbCompleteness">—</p>
+          </div>
+        </div>
+        <div class="feedback-grid two-col">
+          <div class="feedback-block">
+            <h3>Strengths</h3>
+            <ul id="fbStrengths"></ul>
+          </div>
+          <div class="feedback-block">
+            <h3>Weaknesses</h3>
+            <ul id="fbWeaknesses"></ul>
+          </div>
+        </div>
+        <div class="feedback-block improved">
+          <h3>Improved answer</h3>
+          <p id="fbImproved">—</p>
+        </div>
+        <button class="primary-btn" id="nextQuestionBtn" type="button">Next question</button>
+      </div>
+    </section>
+
+    <section class="screen" id="screen-report" aria-labelledby="reportHeading">
+      <p class="eyebrow">Step 03 — Final report</p>
+      <h1 id="reportHeading">Your interview, scored.</h1>
+
+      <div class="report-summary-card">
+        <div class="overall-score" id="overallScore">–/10</div>
+        <div class="report-summary-text">
+          <p id="reportSummaryText">—</p>
+          <p class="recommendation" id="reportRecommendation">—</p>
+        </div>
+      </div>
+
+      <div class="report-grid">
+        <div class="report-block">
+          <h3>Top strengths</h3>
+          <ul id="reportStrengths"></ul>
+        </div>
+        <div class="report-block">
+          <h3>Areas to improve</h3>
+          <ul id="reportWeaknesses"></ul>
+        </div>
+      </div>
+
+      <h2 class="transcript-heading">Full transcript</h2>
+      <div id="transcriptList" class="transcript-list"></div>
+
+      <div class="action-row centered">
+        <button class="ghost-btn" id="restartBtn" type="button">Start new interview</button>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
