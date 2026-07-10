@@ -3,6 +3,7 @@
 An AI-powered mock interview platform that conducts realistic technical interviews using **voice interaction** and provides **instant AI feedback** on your answers.
 
 Users can answer questions by **speaking or typing**, receive detailed evaluations, and view a comprehensive interview performance report at the end.
+working url : https://ai-interview-simulator-rb9q.onrender.com
 
 ---
 
